@@ -86,9 +86,24 @@ setup_ssh_dir() {
 }
 
 # Download and run the Ziploy CLI.
+ziploy_cli_dist_arch() {
+    arch=$(uname -m)
+    case "$arch" in
+        x86_64|amd64) echo "x86_64" ;;
+        i686|i386) echo "i686" ;;
+        aarch64|arm64) echo "arm64" ;;
+        *) echo "unsupported-arch-${arch}" ;;
+    esac
+}
+
 run_ziploy() {
 
-    url="https://raw.githubusercontent.com/code-soup/ziploy-cli/master/dist/x86_64/ziploy-cli"
+    dist_arch=$(ziploy_cli_dist_arch)
+    if [ "${dist_arch#unsupported-arch-}" != "${dist_arch}" ]; then
+        echo "Error: Unsupported runner architecture for Ziploy CLI: $(uname -m)" >&2
+        return 1
+    fi
+    url="https://raw.githubusercontent.com/code-soup/ziploy-cli/master/dist/${dist_arch}/ziploy-cli"
     dest="ziploy-cli"
 
     # If ZIPLOY_WORKING_DIRECTORY is set, change into that directory.

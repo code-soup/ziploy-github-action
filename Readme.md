@@ -99,6 +99,18 @@ This action does not produce explicit outputs.
 
 ---
 
+## Ziploy CLI binary (release repo)
+
+The action container downloads the matching Linux binary from [code-soup/ziploy-cli](https://github.com/code-soup/ziploy-cli) (`entrypoint.sh`):
+
+| Runner `uname -m` | Download path on release repo |
+|-------------------|-------------------------------|
+| `x86_64` | `dist/x86_64/ziploy-cli` |
+| `i686` / `i386` | `dist/i686/ziploy-cli` |
+| `aarch64` / `arm64` | `dist/arm64/ziploy-cli` |
+
+Binaries are built from [ziploy-pro `ziploy-cli-src`](https://github.com/code-soup/ziploy-pro/tree/master/ziploy-cli-src). After changing CLI source, run `build/build-linux.sh` and publish via PR to `ziploy-cli` (see `ziploy-cli-src/build/README.md`).
+
 ## Requirements
 
 This GitHub Action is designed to work exclusively with the Ziploy WordPress Plugin. The Ziploy plugin must be installed and activated on your WordPress website.
